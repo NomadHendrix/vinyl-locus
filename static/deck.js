@@ -13,26 +13,31 @@ function angle(r){
  return Math.acos(cos)-Math.atan2(px-cx,py)
 }
 function spiralBounds(n){
- const secTurns=.72, tailTurns=.55
- const turns=Math.max(2,n-1)+secTurns+tailTurns
+ const secTurns=.72, headTurns=.45, tailTurns=.35
+ const turns=Math.max(2,n-1)+secTurns+headTurns+tailTurns
  const pitch=(R_OUT-R_IN)/turns
  const fontSize=Math.min(24,Math.max(11,pitch*.78))
  const radialLift=Math.min(fontSize*.65,pitch*.22)
  const rStart=Math.min(R_OUT-fontSize-radialLift-6, n<=2?R_OUT-38:R_OUT-14)
  const rEnd=R_IN+10
- return {turns,pitch,fontSize,radialLift,rStart,rEnd,tailTurns}
+ return {turns,pitch,fontSize,radialLift,rStart,rEnd,headTurns,tailTurns}
 }
 function spiralU(i,n){
- if(n<=1)return .12
+ const {turns,headTurns,tailTurns}=spiralBounds(n)
+ const u0=headTurns/turns, u1=(turns-tailTurns)/turns
+ if(n<=1)return u0
  const ci=Math.max(0,Math.min(n-1,i))
- const {turns,tailTurns}=spiralBounds(n)
- return (ci/(n-1))*((turns-tailTurns)/turns)
+ return u0+(ci/(n-1))*(u1-u0)
 }
-function trackRadius(i,n){
+function trackRadius(i,n,frac=0){
  if(!n)return R_OUT
  const ci=Math.max(0,Math.min(n-1,i))
+ const f=Math.max(0,Math.min(1,frac||0))
  const {rStart,rEnd}=spiralBounds(n)
- return rStart-(rStart-rEnd)*spiralU(ci,n)
+ const uStart=spiralU(ci,n)
+ const uEnd=ci<n-1?spiralU(ci+1,n):1
+ const u=uStart+(uEnd-uStart)*f
+ return rStart-(rStart-rEnd)*u
 }
 function drawSpiralDisc(c,tracks,index){
  const n=tracks.length
@@ -43,45 +48,47 @@ function drawSpiralDisc(c,tracks,index){
  if(!n)return
 
  const {turns,fontSize,radialLift,rStart,rEnd}=spiralBounds(n)
- const maxTheta=turns*TAU, startTheta=-Math.PI*.6
+ const maxTheta=turns*TAU, startTheta=-Math.PI*.4
  const drPerRad=(rStart-rEnd)/maxTheta
 
- // Single continuous Archimedes spiral groove
+ // Physically accurate CCW inward Archimedes spiral (matches CW platter rotation)
  const steps=Math.max(720,Math.round(turns*72))
  c.beginPath()
  for(let s=0;s<=steps;s++){
-   const u=s/steps, th=startTheta+u*maxTheta, r=rStart-(rStart-rEnd)*u
+   const u=s/steps, th=startTheta-u*maxTheta, r=rStart-(rStart-rEnd)*u
    const x=r*Math.cos(th), y=r*Math.sin(th)
    if(s===0)c.moveTo(x,y); else c.lineTo(x,y)
  }
  c.lineWidth=1.2;c.strokeStyle='rgba(26,25,23,.16)';c.stroke()
 
- // Plot each track title ONCE along the single spiral; start dots trace a 0.72-turn secondary spiral
+ // Plot each track title ONCE along the CCW spiral (text reads naturally left-to-right / CW)
  c.textAlign='center';c.textBaseline='middle'
  tracks.forEach(({title},i)=>{
    const active=i===index
    const u=spiralU(i,n)
-   let th=startTheta+u*maxTheta
+   let th=startTheta-u*maxTheta
    let r=rStart-(rStart-rEnd)*u
 
    c.beginPath();c.arc(r*Math.cos(th),r*Math.sin(th),active?5.5:3.4,0,TAU)
    c.fillStyle=active?'#c44a2d':'rgba(26,25,23,.45)';c.fill()
 
-   th+=12/Math.max(r,40); r-=12*drPerRad/Math.max(r,40)
+   // Step slightly CW from the start node so text reads left-to-right while hugging the CCW groove
+   const pad=12/Math.max(r,40)
+   th+=pad; r+=pad*drPerRad
    c.font=(active?'700 ':'400 ')+fontSize+'px -apple-system,BlinkMacSystemFont,sans-serif'
    c.fillStyle=active?'#c44a2d':'rgba(26,25,23,.68)'
    const label=String(i+1).padStart(2,'0')+' '+title
    for(const ch of Array.from(label)){
      const w=c.measureText(ch).width+fontSize*.04
      const half=w/(2*Math.max(r,40))
-     th+=half; r-=half*drPerRad
+     th+=half; r+=half*drPerRad
      const rr=Math.min(R-fontSize*.7-4, r+radialLift)
      c.save()
      c.translate(rr*Math.cos(th),rr*Math.sin(th))
      c.rotate(th+Math.PI/2)
      c.fillText(ch,0,0)
      c.restore()
-     th+=half; r-=half*drPerRad
+     th+=half; r+=half*drPerRad
    }
  })
 }
@@ -170,7 +177,8 @@ export function deck(canvas,audio,actions){
    last=now
    const n=album?.tracks.length||0
    const parked=!n||audio.dataset.stopped==='true'
-   const rawTarget=parked?rest:angle(trackRadius(index,n))
+   const frac=audio.duration?audio.currentTime/audio.duration:0
+   const rawTarget=parked?rest:angle(trackRadius(index,n,frac))
    const target=Number.isFinite(rawTarget)?rawTarget:rest
    if(!Number.isFinite(arm.rotation.z))arm.rotation.z=rest
    const delta=target-arm.rotation.z

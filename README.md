@@ -77,23 +77,23 @@ $$d(t) = 14 + 30\,g(t)\;\text{px}, \qquad \text{fontSize}(t) = 9.5 + 11.5\,g(t)\
 
 #### 2. Spiral Typography and Secondary Spiral (`static/deck.js`)
 
-Each album is drawn as one continuous Archimedes spiral from outer radius $R_{\text{out}}$ to inner radius $R_{\text{in}}$ ($u \in [0, 1]$). For an $N$-track album, the total turns $T$ and polar coordinates are defined as follows.
+Each album is drawn as one continuous **counter-clockwise inward** Archimedes spiral from outer radius $R_{\text{start}}$ to inner radius $R_{\text{end}}$ ($u \in [0, 1]$), matching the real physics of a clockwise-spinning vinyl record so the stylus naturally tracks inward as the platter turns. For an $N$-track album, the total turns $T$ and polar coordinates are defined as follows.
 
-$$T = \max(2, N - 1) + \tau_{\text{sec}} + \tau_{\text{tail}} \qquad (\tau_{\text{sec}} = 0.72,\;\; \tau_{\text{tail}} = 0.55)$$
+$$T = \max(2, N - 1) + \tau_{\text{sec}} + \tau_{\text{head}} + \tau_{\text{tail}} \qquad (\tau_{\text{sec}} = 0.72,\;\; \tau_{\text{head}} = 0.45,\;\; \tau_{\text{tail}} = 0.35)$$
 
-$$\Theta_{\max} = 2\pi T, \qquad \theta(u) = \theta_0 + u\,\Theta_{\max}, \qquad r(u) = R_{\text{out}} - (R_{\text{out}} - R_{\text{in}})\,u$$
+$$\Theta_{\max} = 2\pi T, \qquad \theta(u) = \theta_0 - u\,\Theta_{\max}, \qquad r(u) = R_{\text{start}} - (R_{\text{start}} - R_{\text{end}})\,u$$
 
-Each track $i \in \{0, \dots, N-1\}$ is plotted once without repetition at parameter $u_i$.
+Each track $i \in \{0, \dots, N-1\}$ is plotted once without repetition at parameter $u_i \in [u_0, u_1]$ ($u_0 = \tau_{\text{head}}/T,\; u_1 = (T - \tau_{\text{tail}})/T$).
 
-$$u_i = \frac{i}{N - 1} \cdot \frac{T - \tau_{\text{tail}}}{T}$$
+$$u_i = u_0 + \frac{i}{N - 1}(u_1 - u_0)$$
 
-Substituting $u_i$ into $\theta(u)$ collapses each integer revolution $2\pi i$ into the same angular phase, leaving a smooth $0.72$-turn secondary spiral traced by the track start dots while arc length shrinks naturally with $r(u_i)$.
+Substituting $u_i$ into $\theta(u)$ collapses each integer revolution $-2\pi i$ into the same angular phase, leaving a smooth $0.72$-turn counter-clockwise secondary spiral traced by the track start dots. While playing, the stylus tracks continuously across the track's own radial band $u(i, f) = u_i + (u_{i+1} - u_i)\,f$ where $f = t_{\text{cur}} / t_{\text{dur}} \in [0, 1]$.
 
-$$\theta(u_i) = \theta_0 + \underbrace{2\pi i}_{\text{full groove turn}} + \underbrace{2\pi\,\tau_{\text{sec}}\,\frac{i}{N - 1}}_{\text{0.72-turn secondary spiral}}$$
+$$\theta(u_i) = \theta_0 - 2\pi\tau_{\text{head}} - \underbrace{2\pi i}_{\text{full groove turn}} - \underbrace{2\pi\,\tau_{\text{sec}}\,\frac{i}{N - 1}}_{\text{0.72-turn secondary spiral}}$$
 
-Each character of width $w$ advances along the spiral via first-order arc-length stepping, with pitch-bounded clamping so single-track releases ($N = 1, 2$) never clip outside the circular rim.
+Each character of width $w$ steps clockwise along the groove so labels read naturally left-to-right while hugging the counter-clockwise spiral, with pitch-bounded clamping so single-track releases ($N = 1, 2$) never clip outside the circular rim.
 
-$$\Delta\theta = \frac{w}{r}, \qquad \Delta r = -\,\Delta\theta \cdot \frac{R_{\text{out}} - R_{\text{in}}}{\Theta_{\max}}$$
+$$\Delta\theta = +\frac{w}{r}, \qquad \Delta r = +\,\Delta\theta \cdot \frac{R_{\text{start}} - R_{\text{end}}}{\Theta_{\max}}$$
 
 #### 3. Tonearm Stylus Alignment (Law of Cosines, `static/deck.js`)
 
@@ -147,21 +147,21 @@ $$d(t) = 14 + 30\,g(t)\;\text{px}, \qquad \text{fontSize}(t) = 9.5 + 11.5\,g(t)\
 
 #### 2. 螺旋タイポグラフィと 2 つ目の螺旋（`static/deck.js`）
 
-全 $N$ 曲のアルバムに対し、総巻き数 $T$ の連続した 1 本のアルキメデス螺旋を外周 $R_{\text{out}}$ から内周 $R_{\text{in}}$ へ引きます。
+実際のレコード盤は時計回りに回転するため、針先が外周から内周へ自然に進むには溝が反時計回りに内側へ巻かれている必要があります。この物理条件に合わせ、全 $N$ 曲のアルバムに対して反時計回り内向きの 1 本のアルキメデス螺旋を外周 $R_{\text{start}}$ から内周 $R_{\text{end}}$ へ引きます。
 
-$$T = \max(2, N - 1) + \tau_{\text{sec}} + \tau_{\text{tail}} \qquad (\tau_{\text{sec}} = 0.72,\;\; \tau_{\text{tail}} = 0.55)$$
+$$T = \max(2, N - 1) + \tau_{\text{sec}} + \tau_{\text{head}} + \tau_{\text{tail}} \qquad (\tau_{\text{sec}} = 0.72,\;\; \tau_{\text{head}} = 0.45,\;\; \tau_{\text{tail}} = 0.35)$$
 
-$$\Theta_{\max} = 2\pi T, \qquad \theta(u) = \theta_0 + u\,\Theta_{\max}, \qquad r(u) = R_{\text{out}} - (R_{\text{out}} - R_{\text{in}})\,u$$
+$$\Theta_{\max} = 2\pi T, \qquad \theta(u) = \theta_0 - u\,\Theta_{\max}, \qquad r(u) = R_{\text{start}} - (R_{\text{start}} - R_{\text{end}})\,u$$
 
-各曲 $i \in \{0, \dots, N-1\}$ の曲名は繰り返さず 1 回だけ、起点パラメータ $u_i = \dfrac{i}{N-1}\cdot\dfrac{T - \tau_{\text{tail}}}{T}$ に配置します。角度 $\theta(u_i)$ を展開すると次の形になります。
+各曲 $i \in \{0, \dots, N-1\}$ の曲名は繰り返さず 1 回だけ、起点パラメータ $u_i = u_0 + \dfrac{i}{N-1}(u_1 - u_0)$（$u_0 = \tau_{\text{head}}/T,\; u_1 = (T - \tau_{\text{tail}})/T$）に配置します。角度 $\theta(u_i)$ を展開すると次の形になります。
 
-$$\theta(u_i) = \theta_0 + \underbrace{2\pi i}_{\text{ちょうど1周ぶん}} + \underbrace{2\pi\,\tau_{\text{sec}}\,\frac{i}{N - 1}}_{\text{0.72周の2つ目の螺旋}}$$
+$$\theta(u_i) = \theta_0 - 2\pi\tau_{\text{head}} - \underbrace{2\pi i}_{\text{ちょうど1周ぶん}} - \underbrace{2\pi\,\tau_{\text{sec}}\,\frac{i}{N - 1}}_{\text{0.72周の2つ目の螺旋}}$$
 
-整数周 $2\pi i$ が円上で同じ角度に戻るため、曲の起点ドットをたどると外周から内周へ 0.72 周で進む急峻な 2 つ目の螺旋が現れ、半径の縮小に合わせて曲間隔も短くなります。
+整数周 $-2\pi i$ が円上で同じ角度に戻るため、曲の起点ドットをたどると外周から内周へ 0.72 周で進む急峻な 2 つ目の螺旋が現れます。再生中は曲内進捗 $f = t_{\text{cur}} / t_{\text{dur}}$ に応じて $u(i, f) = u_i + (u_{i+1} - u_i)\,f$ へ針先が連続移動し、次の曲へ途切れず繋がります。
 
-文字送りは 1 文字の幅 $w$ ごとに螺旋の弧長に沿って微小区間を進めます。1〜2 曲のシングルでも外周円からはみ出さないよう、ピッチに応じた半径クランプを入れています。
+曲名の文字送りは左から右へ読みやすい時計回り方向へ溝に沿って進めます。1〜2 曲のシングルでも外周円からはみ出さないよう、ピッチに応じた半径クランプを入れています。
 
-$$\Delta\theta = \frac{w}{r}, \qquad \Delta r = -\,\Delta\theta \cdot \frac{R_{\text{out}} - R_{\text{in}}}{\Theta_{\max}}$$
+$$\Delta\theta = +\frac{w}{r}, \qquad \Delta r = +\,\Delta\theta \cdot \frac{R_{\text{start}} - R_{\text{end}}}{\Theta_{\max}}$$
 
 #### 3. トーンアームの針先位置（余弦定理、`static/deck.js`）
 
