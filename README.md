@@ -50,6 +50,7 @@ No framework, no build step, no `pip` dependencies, no external runtime CDNs, an
 
 ### Design Notes
 
+- This project is also an experiment in whether someone without specialized UI or graphic design domain knowledge can take an interface all the way to working implementation by describing it to an LLM using elementary mathematics (spiral curves, Gaussian distributions, and trigonometry).
 - Traditional transport buttons (`Stop`, `Prev`, `Play/Pause`, `Next`, `Repeat`) are removed. Every action maps directly to the turntable geometry, leaving only the current track title and in-track progress below.
 - Both the spiral disc and the album drawer are generated procedurally from analytical curves (Archimedes spiral, Gaussian bell curve, Law of Cosines) without copying commercial hardware layouts or logos.
 - The backend is a single Python 3 standard-library file (`app.py`) serving a vendored copy of Three.js (`r170`), HTTP `206 Partial Content` audio streams, and a Range-aware Service Worker for per-album offline pinning in iOS Safari.
@@ -119,6 +120,7 @@ tailscale serve --bg --https=8443 http://127.0.0.1:8765
 
 ### 設計の方針
 
+- UI やデザインの専門的な知識がなくても、初歩的な数学の知識を使ったプロンプトだけで UI の実装まで持っていけるかを試す実験として作っています。
 - 画面下部の独立した操作ボタン（停止、曲送り、再生、リピート）を省き、再生、停止、選曲をターンテーブル上の操作に対応させています。画面に残る情報は曲名と曲内の再生位置だけです。
 - 既存の製品やロゴを模倣せず、盤面の螺旋、アルバム選択の曲線、トーンアームの角度を、アルキメデス螺旋、ガウス分布、余弦定理から手続き的に描画しています。
 - サーバーは Python 3 の標準ライブラリだけで動く単一ファイル（`app.py`）です。ローカルに同梱した Three.js（`r170`）、HTTP Range（`206 Partial Content`）配信、Range 切り出し対応の Service Worker を組み合わせ、iOS Safari のホーム画面追加（PWA）でアルバム単位のオフライン保存ができます。
