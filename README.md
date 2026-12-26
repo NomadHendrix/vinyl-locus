@@ -1,4 +1,4 @@
-# Spiral Vinyl
+# Vinyl Locus
 
 English | [日本語](#日本語)
 
@@ -23,9 +23,9 @@ Copy and paste the prompt below into Claude Code, Codex, Antigravity, or Cursor 
 以下のプロンプトを Claude Code / Codex / Antigravity / Cursor などの AI エージェントに貼り付けるだけで導入が完了します。`pip install` やビルド工程は不要です。
 
 ```text
-Set up Spiral Vinyl (https://github.com/NomadHendrix/spiral-vinyl) on this machine:
+Set up Vinyl Locus (https://github.com/NomadHendrix/vinyl-locus) on this machine:
 1. Check `python3 --version` (Python 3.9+ stdlib only; do NOT install pip packages or npm dependencies).
-2. Clone the repository into a clean folder (e.g. `~/Apps/spiral-vinyl` or `./spiral-vinyl`).
+2. Clone the repository into a clean folder (e.g. `~/Apps/vinyl-locus` or `./vinyl-locus`).
 3. Locate the user's music folder (default `~/Music`). If it is empty or elsewhere, ask the user for the path.
 4. Start the server bound to localhost:
    `python3 app.py --host 127.0.0.1 --port 8765 --music <MUSIC_DIR>`

@@ -1,4 +1,4 @@
-const shell='spiral-shell-v1', offline='spiral-offline-v1'
+const shell='locus-shell-v1', offline='locus-offline-v1'
 const files=['/','/static/styles.css','/static/app.js','/static/deck.js',
  '/static/vendor/three.module.min.js','/manifest.webmanifest','/icon-192.png','/icon-512.png']
 self.oninstall=e=>e.waitUntil(caches.open(shell).then(c=>c.addAll(files)).then(()=>self.skipWaiting()))

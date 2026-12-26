@@ -194,7 +194,7 @@ async function offlineSetup(){
  if(!isSecureContext||!navigator.serviceWorker||!window.caches)return
  try{
    await navigator.serviceWorker.register('/sw.js')
-   cache=await caches.open('spiral-offline-v1')
+   cache=await caches.open('locus-offline-v1')
    for(const req of await cache.keys()){
      if(new URL(req.url).pathname.startsWith('/pinned/')){
        const a=await (await cache.match(req)).json()
