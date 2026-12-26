@@ -1,0 +1,45 @@
+:root{--bg:#f2efe9;--paper:#faf7f1;--ink:#1a1917;--soft:#786e64;--red:#c44a2d;--edge:rgba(26,25,23,.12);background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:auto;max-width:640px;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 0 calc(env(safe-area-inset-bottom) + 18px)}
+header,.row,button{display:flex;align-items:center;gap:8px}
+header,#player{padding:0 6%}
+header{position:relative;right:calc(50% - 50vw);padding-right:18px}
+button{appearance:none;background:var(--paper);border:1px solid var(--edge);border-radius:40px;color:inherit;justify-content:center;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;min-height:44px;padding:0 16px}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.55}
+svg{width:21px;height:21px;fill:currentColor}
+.line{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+header button:last-child,#close,#status{margin-left:auto}
+header button:last-child{width:44px;padding:0}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(235px,1fr) auto;min-height:330px}
+canvas{display:block;width:100%;height:100%;position:absolute}
+#stage{position:relative}
+.times{font:12px ui-monospace,Menlo,monospace;color:var(--soft)}
+#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;background:none;border:0;border-radius:0;padding:0;justify-content:flex-start;min-height:34px;font-weight:650}
+h1{font-size:clamp(22px,6vw,26px);letter-spacing:-.035em;margin:14px 0 4px}
+input{appearance:none;width:100%;margin:7px 0 0;display:block;height:34px;background:linear-gradient(to right,var(--red) var(--p,0%),var(--edge) var(--p,0%)) center/100% 1.5px no-repeat;accent-color:var(--red);touch-action:none}
+input::-webkit-slider-thumb{appearance:none;background:var(--red);width:8px;height:8px;border-radius:50%}
+dialog{position:fixed;inset:auto 0 0;margin:auto;width:100%;max-width:640px;max-height:83dvh;border:0;background:var(--paper);color:inherit;border-radius:24px 24px 0 0;padding:0 20px calc(22px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+dialog::backdrop{background:#1c1b1944}
+dialog>.row{position:sticky;top:0;background:inherit;z-index:1;padding:14px 0}
+h2{font-size:20px;margin:0}
+article button{padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+[aria-current=true],#close{color:var(--red)}
+article button,#settings button{width:100%;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+article button{border-bottom:1px solid var(--edge);min-height:50px}
+#settings button{margin-top:16px}
+output{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;border-radius:16px;width:max-content;max-width:90%}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:rise .28s ease-out}
+ @keyframes rise{from{transform:translateY(100%)}}
+}
+#crate{position:fixed;inset:0;z-index:2;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#strip{position:absolute;right:0;top:14%;height:72%;width:32px;pointer-events:auto;touch-action:none}
+#crate.open{pointer-events:auto;background:rgba(242,239,233,.88);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#crate svg{position:absolute;width:100%;height:100%;fill:none;stroke:rgba(120,110,100,.42);stroke-width:1;pointer-events:none}
+#crate.open svg{stroke:rgba(120,110,100,.55)}
+#crate:not(.open) #dots{display:none}
+#dots button{position:absolute;transform:translateY(-50%);min-height:0;height:auto;line-height:1.2;background:none;border:none;box-shadow:none;padding:4px 0;max-width:calc(100% - 76px);font-weight:450;color:var(--ink);touch-action:none;text-align:right;white-space:nowrap}
+#dots span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dots small{color:#356256;font-size:10px;margin-left:4px}
+#dots button.hot{color:var(--red);font-weight:650}

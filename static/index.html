@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Spiral Vinyl">
+<meta name="theme-color" content="#f2efe9"><title>Spiral Vinyl</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/static/styles.css"></head>
+<body>
+<header>
+<button data-sheet="settings" aria-label="Deck settings"><svg viewBox="0 0 24 24"><path class="line" d="M3 7h4m4 0h10M3 17h10m4 0h4M7 4v6h4V4zM13 14v6h4v-6z"/></svg></button></header>
+<main><section id="stage"><canvas tabindex="0" aria-label="Spiral turntable. Tap center to play or pause, tap pivot to stop, tap or drag grooves to select track."></canvas></section>
+<section id="player">
+<h1><button id="title" data-sheet="tracks">Loading library…</button></h1>
+<input aria-label="Seek" type="range" value="0" step=".1">
+<div class="times"><time>0:00</time> / <time id="end">0:00</time></div>
+</section></main>
+<aside id="crate" aria-label="LP Crate">
+<svg aria-hidden="true"><path/></svg><div id="dots"></div>
+<div id="strip"></div></aside>
+<dialog aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close">Done</button></div>
+<article id="tracks"></article>
+<section id="settings">
+<div class="row">Connection <b id="status">Connecting</b></div>
+<button id="pin">Pin LP Offline</button>
+<button id="scan">Rescan Library</button>
+</section></dialog>
+<output role="status" hidden></output><audio preload="none"></audio>
+<script type="module" src="/static/app.js"></script></body></html>
