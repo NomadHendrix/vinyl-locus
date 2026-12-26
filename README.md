@@ -93,13 +93,13 @@ $$\theta(u_i) = \theta_0 - 2\pi\tau_{\text{head}} - \underbrace{2\pi i}_{\text{f
 
 Each character of width $w$ steps clockwise along the groove so labels read naturally left-to-right while hugging the counter-clockwise spiral, with pitch-bounded clamping so single-track releases ($N = 1, 2$) never clip outside the circular rim.
 
-$$\Delta\theta = +\frac{w}{r}, \qquad \Delta r = +\,\Delta\theta \cdot \frac{R_{\text{start}} - R_{\text{end}}}{\Theta_{\max}}$$
+$$\Delta\theta = +\frac{w}{r}, \qquad \Delta r = +\Delta\theta \cdot \frac{R_{\text{start}} - R_{\text{end}}}{\Theta_{\max}}$$
 
 #### 3. Tonearm Stylus Alignment (Law of Cosines, `static/deck.js`)
 
 Given disc center $(c_x, 0)$, tonearm pivot $(p_x, p_y)$, pivot-to-center distance $D = \sqrt{(p_x - c_x)^2 + p_y^2}$, and effective arm length $L$, the arm rotation angle $\phi(r)$ that places the stylus on groove radius $r$ is computed directly by the Law of Cosines.
 
-$$\phi(r) = \arccos\!\left(\operatorname{clamp}\!\left(\frac{D^2 + L^2 - r^2}{2 D L},\,-1,\,1\right)\right) - \operatorname{atan2}(p_x - c_x,\; p_y)$$
+$$\phi(r) = \arccos\left(\text{clamp}\left(\frac{D^2 + L^2 - r^2}{2 D L},\,-1,\,1\right)\right) - \text{atan2}(p_x - c_x,\; p_y)$$
 
 ### Manual Quick Start
 
@@ -161,13 +161,13 @@ $$\theta(u_i) = \theta_0 - 2\pi\tau_{\text{head}} - \underbrace{2\pi i}_{\text{�
 
 曲名の文字送りは左から右へ読みやすい時計回り方向へ溝に沿って進めます。1〜2 曲のシングルでも外周円からはみ出さないよう、ピッチに応じた半径クランプを入れています。
 
-$$\Delta\theta = +\frac{w}{r}, \qquad \Delta r = +\,\Delta\theta \cdot \frac{R_{\text{start}} - R_{\text{end}}}{\Theta_{\max}}$$
+$$\Delta\theta = +\frac{w}{r}, \qquad \Delta r = +\Delta\theta \cdot \frac{R_{\text{start}} - R_{\text{end}}}{\Theta_{\max}}$$
 
 #### 3. トーンアームの針先位置（余弦定理、`static/deck.js`）
 
 盤中心 $(c_x, 0)$ とピボット $(p_x, p_y)$ の距離 $D = \sqrt{(p_x - c_x)^2 + p_y^2}$、アーム長 $L$、選んだ曲の溝半径 $r$ の三角形に余弦定理を適用し、針先が目的の溝に降りる回転角 $\phi(r)$ を求めます。
 
-$$\phi(r) = \arccos\!\left(\operatorname{clamp}\!\left(\frac{D^2 + L^2 - r^2}{2 D L},\,-1,\,1\right)\right) - \operatorname{atan2}(p_x - c_x,\; p_y)$$
+$$\phi(r) = \arccos\left(\text{clamp}\left(\frac{D^2 + L^2 - r^2}{2 D L},\,-1,\,1\right)\right) - \text{atan2}(p_x - c_x,\; p_y)$$
 
 ### 手動での起動手順
 
